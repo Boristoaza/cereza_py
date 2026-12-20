@@ -106,5 +106,6 @@ def ver_seguidores(request, usuario):
             "username": perfil.usuario.username,
             "avatar": perfil.avatar.name,
         })
+    print(lista_seguidores)
 
     return JsonResponse(lista_seguidores, safe=False)

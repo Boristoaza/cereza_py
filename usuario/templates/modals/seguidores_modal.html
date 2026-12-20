@@ -37,9 +37,9 @@ modalSeguidores.addEventListener("shown.bs.modal", function () {
 
             response.data.forEach(item => {
 
-                const avatar = item.avatar
+               const avatar = item.avatar
                     ? `/media/${item.avatar}`
-                    : "/static/img/avatar_default.png";
+                    : "/media/avatar_default/avatar_default.png";
 
                 listaSeguidores.innerHTML += `
                     <div class="usuario_seguidor">

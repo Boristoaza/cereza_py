@@ -235,6 +235,7 @@ def perfil_view(request):
 
 @login_required
 def ver_perfil(request, usuario):
+    print(usuario)
     # este es un buscador de usuarios
     perfil = get_object_or_404(
         Perfil,

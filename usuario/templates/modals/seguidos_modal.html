@@ -8,7 +8,7 @@
         <div class="modal-content modal_seguidores">
 
             <div class="modal-header" style="background-color: black;">
-                <h5 class="modal-title">Seguidos 🍒</h5>
+                <h5 class="modal-title">Seguidos🍒</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" style="text-decoration: none;"
                     aria-label="Close"></button>
             </div>
@@ -34,31 +34,35 @@ modalSeguidos.addEventListener("shown.bs.modal", function () {
 
             listaSeguidos.innerHTML = "";
 
-            response.data.forEach(item => {
+response.data.forEach(item => {
 
-                listaSeguidos.innerHTML += `
-                    <div class="usuario_seguidor">
+    const avatar = item.avatar
+        ? `/media/${item.avatar}`
+        : "/media/avatar_default/avatar_default.png";
 
-                        <a href="/ver_perfil/${item.nombre_usuario}" style="text-decoration: none;">
-                            <div class="usuario_info">
+    listaSeguidos.innerHTML += `
+        <div class="usuario_seguidor">
 
-                                <img src="/media/${item.avatar}" class="avatar_usuario">
+            <a href="/ver_perfil/${item.nombre_usuario}" style="text-decoration: none;">
+                <div class="usuario_info">
 
-                                <div>
-                                    <h6 >${item.nombre_usuario}</h6>
-                                    <small>${item.username}</small>
-                                </div>
+                    <img src="${avatar}" class="avatar_usuario">
 
-                            </div>
-                        </a>
-
-                        <button class="btn btn-siguiendo-dark btn-sm">
-                            Siguiendo
-                        </button>
-
+                    <div>
+                        <h6>${item.nombre_usuario}</h6>
+                        <small>${item.username}</small>
                     </div>
-                `;
-            });
+
+                </div>
+            </a>
+
+            <button class="btn btn-siguiendo-dark btn-sm">
+                Siguiendo
+            </button>
+
+        </div>
+    `;
+});
 
         })
         .catch(error => {
